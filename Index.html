@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>GullyVo - Food + Shopping</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#fff7ed}.top{background:#ea580c;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:20}.top h1{font-size:23px}.tabs{display:flex;background:#fff;position:sticky;top:60px;z-index:20;border-bottom:1px solid #eee}.tabs button{flex:1;padding:11px;border:0;background:#fff;font-weight:700;cursor:pointer;font-size:13px}.tabs button.active{color:#ea580c;border-bottom:3px solid #ea580c}.page{padding:12px;display:none}.page.active{display:block}.card{background:#fff;border-radius:12px;padding:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}.card img{width:100%;height:140px;object-fit:cover;border-radius:10px}.btn{width:100%;padding:12px;border:0;border-radius:10px;background:#ea580c;color:#fff;font-weight:800;margin-top:8px;cursor:pointer}.btn2{background:#16a34a}.btn3{background:#2563eb}.btn4{background:#111}input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px}.flex{display:flex;justify-content:space-between;align-items:center}.small{font-size:12px;color:#666}.free{background:#dcfce7;color:#15803d;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700}.badge{background:#fef3c7;padding:3px 8px;border-radius:20px;font-size:11px}.cat{display:flex;gap:8px;margin-bottom:10px}.cat button{flex:1;padding:12px;border:0;border-radius:12px;font-weight:800;cursor:pointer}.cat button.active{outline:3px solid #ea580c}.live{border:2px solid #22c55e}</style></head>
+<body>
+<div class="top"><h1>🍕 GullyVo 🛍️</h1><p>Food + Shopping • Delivery FREE • Agra</p></div>
+<div class="tabs"><button class="active" onclick="show('customer',this)">Customer</button><button onclick="show('seller',this)">Seller</button><button onclick="show('delivery',this)">Delivery</button><button onclick="show('admin',this)">Admin</button></div>
+
+<!-- CUSTOMER -->
+<div id="customer" class="page active">
+<div class="cat"><button id="catFood" class="active" style="background:#ffedd5" onclick="setCat('food')">🍕 FOOD<br><span style="font-size:11px;font-weight:400">10 AM - 11 PM</span></button><button id="catShop" style="background:#dbeafe" onclick="setCat('shop')">🛍️ SHOPPING<br><span style="font-size:11px;font-weight:400">9 AM - 9 PM</span></button></div>
+<div class="card">📍 <b id="locText">Location: Agra - Allow karo</b><br><button class="btn btn3" onclick="getLoc()">📍 Meri Location Lo</button><input id="custAddr2" placeholder="Pura Address - Jaise Khandari, Agra"><p class="small" id="timeStatus"></p></div>
+<div class="card"><b>🎁 Offer / Voucher:</b><br><input id="coupon" placeholder="Coupon - GULLY50 / FIRST50 / FREEDEL"><button class="btn btn2" onclick="applyCoupon()">Coupon Lagao</button><p class="small" id="couponMsg">GULLY50 = 50 Rs. Off | FIRST50 = 50% Off (Max 80) | FREEDEL = Delivery FREE</p></div>
+<div id="productList"></div>
+<div class="card"><h3>🛒 Cart</h3><div id="cartList">Khali hai</div><div id="cartTotal"></div><input id="custName" placeholder="Tera Naam"><input id="custPhone" placeholder="Phone Number"><button class="btn btn2" onclick="placeOrder()">✅ Order Karo</button></div>
+<div id="myOrders"></div>
+</div>
+
+<!-- SELLER -->
+<div id="seller" class="page">
+<div class="card"><h3>🏪 Seller - Product Chadhao</h3><input id="sName" placeholder="Dukaan Naam"><select id="pCat"><option value="food">🍕 Food</option><option value="shop">🛍️ Shopping</option></select><input id="pName" placeholder="Product Naam"><input id="pPrice" type="number" placeholder="Price"><input id="pImg" placeholder="Photo Link (optional)"><button class="btn" onclick="addProduct()">+ Add Product (Admin Approve Karega)</button><p class="small">10% Commission katega. Paisa pehle Admin ke paas jayega, fir tumhe milega. Fraud rokne ke liye ye rule hai.</p></div>
+<div class="card"><h3>📦 Seller Orders</h3><div id="sellerOrders"></div></div>
+</div>
+
+<!-- DELIVERY -->
+<div id="delivery" class="page">
+<div class="card"><h3>🛵 Delivery Boy</h3><input id="dName" placeholder="Tera Naam"><input id="dId" placeholder="Aadhar / ID Number - Fraud rokne ke liye"><input id="dPhone" placeholder="Phone"><button class="btn btn3" onclick="dutyOn()">📍 Duty ON - Location Share Karo</button><p id="dutyStatus" class="small">Duty OFF hai</p><p>Aaj Kamai: <b id="delEarn">0 Rs.</b> | Delivery: <b id="delCount">0</b> | Har Order = 30 Rs. Fixed</p></div>
+<div id="deliveryOrders"></div>
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="page">
+<div class="card"><h3>👑 Malik - Sirf Commission Lo</h3><p>Total Orders: <b id="aOrders">0</b> | Total Sale: <b id="aSale">0</b></p><p>Tera Commission (10%): <b id="aComm" style="color:green">0</b></p><p>Delivery Boy ko Dena (30 x Order): <b id="aDelPay">0</b></p><p>Seller ko Dena: <b id="aSellerPay">0</b></p><button class="btn btn2" onclick="alert('Paisa Bhej Diya! Seller ko 90% aur Delivery Boy ko 30 Rs. - Tera 10% tere paas reh gaya')">💰 Sabko Paisa Bhejo</button><hr><h4 style="margin-top:10px">➕ Naya Offer Banao</h4><input id="newOffer" placeholder="Jaise DIWALI100"><button class="btn" onclick="alert('Offer Ban Gaya: '+document.getElementById('newOffer').value)">Offer Banao</button></div>
+<div class="card"><h3>✅ Seller Approve Karo (Fraud Roko)</h3><div id="pendingList"></div></div>
+<div id="adminOrders"></div>
+<button class="btn btn4" onclick="if(confirm('Sab clear?')){localStorage.clear();location.reload()}">Sab Data Clear</button>
+</div>
+
+<script>
+let products=JSON.parse(localStorage.getItem('gv_p')||'[]');
+if(!products.length){products=[
+{name:'Veg Pizza',price:149,shop:'Gully Pizza',cat:'food',approved:true,img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600'},
+{name:'Burger',price:99,shop:'Gully Burger',cat:'food',approved:true,img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600'},
+{name:'Samosa',price:30,shop:'Gully Nashta',cat:'food',approved:true,img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600'},
+{name:'Atta 5kg',price:240,shop:'Gully Kirana',cat:'shop',approved:true,img:'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600'},
+{name:'Mobile Cover',price:199,shop:'Gully Store',cat:'shop',approved:true,img:'https://images.unsplash.com/photo-1601593346740-925612772716?w=600'},
+{name:'Chappal',price:299,shop:'Gully Fashion',cat:'shop',approved:true,img:'https://images.unsplash.com/photo-1603487742131-4160ec999306?w=600'}
+];saveP()}
+let orders=JSON.parse(localStorage.getItem('gv_o')||'[]');
+let cart=[],curCat='food',discount=0,couponUsed='';
+function saveP(){localStorage.setItem('gv_p',JSON.stringify(products))}function saveO(){localStorage.setItem('gv_o',JSON.stringify(orders))}
+function show(id,b){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()}
+function setCat(c){curCat=c;document.getElementById('catFood').classList.toggle('active',c=='food');document.getElementById('catShop').classList.toggle('active',c=='shop');render()}
+function getLoc(){if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{document.getElementById('locText').innerText='📍 Location Mil Gayi: '+p.coords.latitude.toFixed(2)+', '+p.coords.longitude.toFixed(2)+' - Agra (Aas paas ki dukaan dikhegi)';document.getElementById('custAddr2').value='Agra - GPS Location';alert('Location Mil Gayi! Ab aas paas ki dukaan dikhegi')},()=>alert('Location Allow Karo'))}else alert('GPS nahi hai')}
+function dutyOn(){document.getElementById('dutyStatus').innerText='✅ Duty ON - Live Location Share Ho Rahi Hai. Jo ladka paas hoga usko order milega.';alert('Duty ON! Teri Live Location Admin ko dikhegi.')}
+function applyCoupon(){let c=document.getElementById('coupon').value.trim().toUpperCase();let total=cart.reduce((s,x)=>s+x.price,0);if(c=='GULLY50'){discount=50;couponUsed=c}else if(c=='FIRST50'){discount=Math.min(80,Math.round(total*0.5));couponUsed=c}else if(c=='FREEDEL'){discount=0;couponUsed=c}else{discount=0;couponUsed='';document.getElementById('couponMsg').innerText='Galat Coupon';return}document.getElementById('couponMsg').innerText='✅ Coupon Laga! Bachat: '+discount+' Rs.';render()}
+function checkTime(){let h=new Date().getHours();let foodOpen=h>=10&&h<23;let shopOpen=h>=9&&h<21;let curOpen=curCat=='food'?foodOpen:shopOpen;document.getElementById('timeStatus').innerHTML=curOpen?'<b style="color:green">● OPEN Hai - Order Kar Sakte Ho</b>':'<b style="color:red">● Abhi BAND Hai - '+(curCat=='food'?'Food 10 AM ko khulega':'Shopping 9 AM ko khulega')+'</b>';return curOpen}
+function render(){
+let open=checkTime();
+let list=products.filter(p=>p.cat==curCat&&p.approved);
+document.getElementById('productList').innerHTML=list.map((p)=>{let idx=products.indexOf(p);return `<div class="card"><img src="${p.img}"><div class="flex"><h3>${p.name}</h3><span class="badge">${p.shop}</span></div><div class="flex"><b style="color:green">₹${p.price}</b><span class="free">Delivery FREE</span></div><button class="btn" ${!open?'disabled style="opacity:.5"':''} onclick="addToCart(${idx})">${open?'+ Add Karo':'Band Hai'}</button></div>`}).join('')||'Is section me koi product nahi';
+let ct=cart.reduce((s,c)=>s+c.price,0);let pay=Math.max(0,ct-discount);
+document.getElementById('cartList').innerHTML=cart.length?cart.map(c=>`<div class="flex"><span>${c.name}</span><b>₹${c.price}</b></div>`).join(''):'Khali hai';
+document.getElementById('cartTotal').innerHTML=cart.length?`<br>Total: ₹${ct}<br>Coupon (${couponUsed||'Koi nahi'}): -₹${discount}<br>Delivery: <b style="color:green">FREE</b><br><b>Pay: ₹${pay}</b>`:'';
+document.getElementById('myOrders').innerHTML='<h3>📋 Mere Orders</h3>'+orders.slice().reverse().map(o=>`<div class="card"><b>${o.items} (${o.cat=='food'?'🍕 Food':'🛍️ Shopping'})</b><br>Total: ₹${o.total} | Coupon: ${o.coupon||'-'}<br>Status: <b>${o.status}</b><br><span class="small">📍 ${o.addr} | Delivery Boy Location: ${o.status.includes('Nikal')?'🛵 5 min dur hai - Live':o.status.includes('Delivered')?'Pahuch Gaya':'Dukaan pe hai'}</span></div>`).join('');
+document.getElementById('sellerOrders').innerHTML=orders.length?orders.slice().reverse().map((o,ri)=>{let idx=orders.length-1-ri;return `<div class="card"><b>${o.items}</b><br>Total ₹${o.total} | Tumhe Milega ₹${Math.round(o.total*0.9)}<br>Status: ${o.status}<br><button class="btn btn2" onclick="setStatus(${idx},'Ready - Delivery ke liye taiyar')">✅ Ready Karo</button></div>`}).join(''):'Koi order nahi';
+document.getElementById('deliveryOrders').innerHTML=orders.length?orders.map((o,i)=>o.status.includes('Ready')?`<div class="card"><b>${o.items}</b><br>📍 ${o.addr} | ${o.name} - ${o.phone}<br>Collect ₹${o.total} | Tumhe: <b>30 Rs.</b><br><button class="btn btn3" onclick="setStatus(${i},'Delivery Boy Nikal Gaya - Live Location ON')">🛵 Accept - 30 Rs.</button></div>`:o.status.includes('Nikal')?`<div class="card"><b>${o.items}</b><br>📍 ${o.addr}<br><button class="btn btn2" onclick="setStatus(${i},'Delivered ✅')">✅ Delivered</button></div>`:'').join(''):'Koi delivery nahi';
+let del=orders.filter(o=>o.status.includes('Delivered')).length;document.getElementById('delEarn').innerText=(del*30)+' Rs.';document.getElementById('delCount').innerText=del;
+document.getElementById('pendingList').innerHTML=products.filter(p=>!p.approved).map(p=>{let idx=products.indexOf(p);return `<div class="flex"><span>${p.name} - ₹${p.price} (${p.shop})</span><button onclick="approve(${idx})" style="background:green;color:#fff;border:0;padding:8px;border-radius:8px">Approve</button></div>`}).join('')||'Koi pending nahi, sab approved hai';
+let sale=orders.reduce((s,o)=>s+o.total,0);document.getElementById('aOrders').innerText=orders.length;document.getElementById('aSale').innerText=sale+' Rs.';document.getElementById('aComm').innerText=Math.round(sale*0.10)+' Rs.';document.getElementById('aDelPay').innerText=(orders.length*30)+' Rs.';document.getElementById('aSellerPay').innerText=Math.round(sale*0.9)+' Rs.';
+document.getElementById('adminOrders').innerHTML=orders.slice().reverse().map(o=>`<div class="card"><b>${o.items}</b><br>Total ₹${o.total} | Commission ₹${Math.round(o.total*0.10)} | Delivery 30 | Seller ₹${Math.round(o.total*0.9)} | Status ${o.status}</div>`).join('');
+}
+function addToCart(i){cart.push(products[i]);render()}
+function addProduct(){let n=document.getElementById('pName').value,pr=Number(document.getElementById('pPrice').value),s=document.getElementById('sName').value||'Meri Dukaan',c=document.getElementById('pCat').value,img=document.getElementById('pImg').value||'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600';if(!n||!pr){alert('Naam-Price dalo');return}products.push({name:n,price:pr,shop:s,cat:c,approved:false,img});saveP();alert('Product Admin ke paas gaya! Approve hone ke baad dikhega.');render()}
+function placeOrder(){if(!cart.length){alert('Cart khali hai');return}let total=cart.reduce((s,c)=>s+c.price,0);let pay=Math.max(0,total-discount);orders.push({items:cart.map(c=>c.name).join(', '),total:pay,cat:curCat,coupon:couponUsed,name:document.getElementById('custName').value||'Customer',phone:document.getElementById('custPhone').value||'',addr:document.getElementById('custAddr2').value||'Agra',status:'Naya Order - Seller ke paas gaya'});saveO();cart=[];discount=0;couponUsed='';alert('Order Ho Gaya! Delivery FREE hai. Paisa pehle Admin ke paas jayega, fir Seller/Delivery ko milega.');render()}
+function setStatus(i,st){orders[i].status=st;saveO();render()}
+function approve(i){products[i].approved=true;saveP();render()}
+render();
+</script></body></html>
